@@ -1,3 +1,6 @@
-- hosts: all
+---
+- name: Test the aliases role
+  hosts: all
+  become: true
   roles:
-    - { role: ../../ansible-role-aliases, become: true }
+    - role: aliases

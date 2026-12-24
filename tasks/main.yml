@@ -1,10 +1,9 @@
 ---
-
-- name: configure /etc/aliases
-  template:
+- name: Configure /etc/aliases
+  ansible.builtin.template:
     src: aliases.j2
     dest: /etc/aliases
     owner: root
     group: root
-    mode: 0644
+    mode: "0644"
   notify: aliases_update
