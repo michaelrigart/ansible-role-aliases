@@ -47,7 +47,8 @@ pins, for Task 3.
 - [ ] **Step 1:** `tests/test.yml`: one named play on `all`, `become: true`, with the role `aliases`.
 - [ ] **Step 2:** `tests/run.sh`, with `set -euo pipefail`, `ANSIBLE_DEPRECATION_WARNINGS=true` and every
   play's output kept. It installs `python3-venv`, then `ansible-core` in a virtual environment with
-  `tests/requirements.txt` as the constraints file, and applies the play with `-c local`. Cases, in order:
+  `tests/requirements.txt` as the constraints file, and applies every play with
+  `-i tests/inventory -c local`. Cases, in order:
   1. Without a mail server: `/etc/aliases` is exactly `postmaster: root`, and `stat -c '%a %U %G'` gives
      `644 root root`.
   2. After installing `postfix`, with `postmaster: first` and `webmaster: root, admin@example.com`:
@@ -60,8 +61,9 @@ pins, for Task 3.
   `docker run --rm -v "$PWD:/role:ro" debian:13 /role/tests/run.sh` (and `ubuntu:24.04`).
 - [ ] **Step 4:** `handlers/main.yml`: `ansible.builtin.shell`, running
   `if command -v newaliases >/dev/null; then newaliases; fi`, with `changed_when: true`.
-- [ ] **Step 5:** run Step 3's commands again; expect `PASS` on both. Then take the handler's `newaliases`
-  call out, see case 2 fail, and restore it.
+- [ ] **Step 5:** run Step 3's commands again; expect `PASS` on both. Then, in scratch copies on one image:
+  - take the handler's `newaliases` call out: case 2 fails;
+  - let the play call a small module that returns a deprecation, and nothing else changed: only case 5 fails.
 - [ ] **Step 6:** commit: `Fail the play when newaliases fails`.
 
 ### Task 2: Current syntax, held by the linter
@@ -83,8 +85,9 @@ pins, for Task 3.
   `mode: "0644"`. `handlers/main.yml`: `# noqa: name[casing]` on the name's line. `meta/main.yml`:
   `galaxy_tags: [system]` for `categories`, `min_ansible_version: "2.21"`, Ubuntu `noble`, Debian `trixie`.
   `defaults/main.yml`: a final newline, and layout.
-- [ ] **Step 4:** run `tests/lint.sh`; expect exit 0. Put an `ansible-playbook` that prints
-  `[DEPRECATION WARNING]` first on `PATH`; expect a non-zero exit.
+- [ ] **Step 4:** run `tests/lint.sh`; expect exit 0. Then put a stand-in that prints
+  `[DEPRECATION WARNING]` and exits 0 first on `PATH`, once for `ansible-playbook` and once for
+  `ansible-lint`; expect a non-zero exit naming that command each time.
 - [ ] **Step 5:** run Task 1's two containers again; expect `PASS`. By hand, on one image: a play with the
   role and its own `aliases_update` handler runs only its own.
 - [ ] **Step 6:** commit: `Update the role to current Ansible syntax`.
