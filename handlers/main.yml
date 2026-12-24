@@ -1,4 +1,4 @@
 ---
-
 - name: aliases_update
-  shell: which newaliases && newaliases || true
+  ansible.builtin.shell: if command -v newaliases >/dev/null; then newaliases; fi
+  changed_when: true
