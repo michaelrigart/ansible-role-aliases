@@ -1,4 +1,4 @@
 ---
-- name: aliases_update
+- name: aliases_update # noqa: name[casing]
   ansible.builtin.shell: if command -v newaliases >/dev/null; then newaliases; fi
   changed_when: true

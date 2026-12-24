@@ -78,8 +78,9 @@ pins, for Task 3.
 `[DEPRECATION WARNING]`.
 
 - [ ] **Step 1:** `.ansible-lint` with `profile: production`, and `tests/lint.sh`, which runs
-  `ansible-playbook -i tests/inventory tests/test.yml --syntax-check` and then `ansible-lint`, prints each
-  one's output and checks it.
+  `ansible-playbook -i tests/inventory tests/test.yml --syntax-check` and then `ansible-lint --offline`,
+  prints each one's output and checks it. Without `--offline` the linter first installs the role under a name
+  it builds from the folder and the author, and stops because that name is not a valid Galaxy one.
 - [ ] **Step 2:** run `tests/lint.sh`; expect `ansible-lint` to fail on the four role files.
 - [ ] **Step 3:** fix them. `tasks/main.yml`: `Configure /etc/aliases`, `ansible.builtin.template`,
   `mode: "0644"`. `handlers/main.yml`: `# noqa: name[casing]` on the name's line. `meta/main.yml`:
