@@ -1,6 +1,6 @@
 # Bring the aliases role up to date with current Ansible
 
-**Status:** In progress
+**Status:** Implemented by the pull request from `feat/modernize`
 **Sign-off:** Michael, 2026-12-24: "I follow your recommendations", asked to sign this spec including the
 exception for ansible-core's own warning
 **Size:** about 100 lines of non-test code (added plus deleted), plus a test script of about 50
