@@ -287,4 +287,4 @@ The tag and its push, as the mandate words them, once per role. Times are UTC.
 | apache | `83a001c64697681422f08bebfb8f38a5a9dc8a5b` | 2026-12-25 12:13 | published 12:24, run 51783318700 |
 | git | `4e4c4eb02518002a5311428834bb6e4dce5feefe` | 2026-12-25 12:25 | published 12:28, run 51784781953 |
 | mongodb | `90e71045293174e7f4ff3fad106d2c4840c9d47d` | 2026-12-25 12:28 | published 12:40, run 51785207077 |
-| openssh | `f2cadff06e84d5112d2b0cf7d56c27be99639fc4` | 2026-12-25 12:41 | |
+| openssh | `f2cadff06e84d5112d2b0cf7d56c27be99639fc4` | 2026-12-25 12:41 | published 12:46, run 51786708504 |
