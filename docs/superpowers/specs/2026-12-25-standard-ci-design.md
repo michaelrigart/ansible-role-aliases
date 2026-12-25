@@ -270,4 +270,4 @@ The tag and its push, as the mandate words them, once per role. Times are UTC.
 | users | `599b3ee0316e27c4ee375e76ce1464cd5a697b51` | 2026-12-25 10:59 | published 11:02, run 51774352674 |
 | postfix | `62310f94cbd91eaeaeafe5cb42bcedc5fc4af81f` | 2026-12-25 11:02 | published 11:06, run 51774772967 |
 | postgresql | `5779224f8dd80d60a861cc3ff2dc977e03e8f82b` | 2026-12-25 11:06 | published 11:11, run 51775303456 |
-| rabbitmq | `22b087a76f64bfe54a355a3ea34318b88fc909a6` | 2026-12-25 11:12 | |
+| rabbitmq | `22b087a76f64bfe54a355a3ea34318b88fc909a6` | 2026-12-25 11:12 | published 11:19, run 51775956525 |
