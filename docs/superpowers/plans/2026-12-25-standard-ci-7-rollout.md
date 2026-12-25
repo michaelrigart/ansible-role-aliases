@@ -27,7 +27,7 @@ keeps the release log in the spec under `## Actions performed`.
 
 1. A role merged with a shared file that differs: it gets no tag (Task 2, step 2).
 2. `ci` green on the PR but not on the merge commit: no tag (Task 2, step 1).
-3. A publish job that fails: which cause leads to which action, without touching the tag (Task 2, step 5).
+3. A publish job that fails: which cause leads to which action, without touching the tag (Task 2, step 6).
 4. The deletion loop on Galaxy never names the new namespace (Task 3, step 3).
 
 ## Task 1: Release aliases
@@ -48,15 +48,19 @@ keeps the release log in the spec under `## Actions performed`.
 - [ ] **Step 2:** At that commit, `ci.yml`, `tests/lint.sh`, `.ansible-lint` and `tests/requirements.txt`
   equal those of aliases, apart from the differences the mandate allows, and `meta/main.yml` has
   `namespace: michaelrigart`. Galaxy's importer 0.4.45, in scratch, accepts a clean export of the commit.
-- [ ] **Step 3:** Commit and push "started".
-- [ ] **Step 4:** Push the tag. Watch its run until it has finished.
-- [ ] **Step 5:** Record the outcome. If `publish` failed:
+- [ ] **Step 3:** Nothing is dropped: list every system and check of the old workflow and scripts, taken from
+  the parent of the merge on `main` and not from the PR's table, and find each one in the new `ci.yml`,
+  `tests/run.sh` or `tests/cases.sh`. One that is missing parks the role.
+- [ ] **Step 4:** Commit and push "started".
+- [ ] **Step 5:** Push the tag. Watch its run until it has finished.
+- [ ] **Step 6:** Record the outcome. If `publish` failed:
   - Galaxy or the network: run the failed job again, at most three times over an hour, then park it;
   - the role's metadata or workflow: park the role with the cause and go on with the others.
 
 ## Task 3: Michael's commands
 
-**Depends on:** Task 1 for step 1, the merges of all 26 roles for step 2, all 26 publish jobs for step 3
+**Depends on:** Task 1 for step 1, the merges of all 26 roles for step 2, a green `publish` for all 26 tags for
+step 3
 
 - [ ] **Step 1:** Merges, per group of ready PRs: a PR is in the command only when, at its head, `ci` is
   green, the shared files pass the comparison of Task 2, step 2, and its own line has an approved
@@ -65,7 +69,8 @@ keeps the release log in the spec under `## Actions performed`.
 - [ ] **Step 2:** The ruleset `require-ci`: a loop over 26 repositories that skips one that already has it.
   Afterwards, read the rulesets back: 26 active, on the default branch, check `ci` from app 15368, no
   bypass.
-- [ ] **Step 3:** Deleting the old pages: `ansible-galaxy role delete MichaelRigart ansible-role-aliases`
+- [ ] **Step 3:** Deleting the old pages, only once all 26 are published; one parked role holds this command
+  back for all: `ansible-galaxy role delete MichaelRigart ansible-role-aliases`
   alone, then a look at `michaelrigart.aliases`, then the other 25. The namespace is written out, never
   built from a variable. The key is read by a prompt and does not appear in the command.
 
@@ -73,13 +78,17 @@ Each command goes into a queue note of its own when it is due, and into the fina
 
 ## Task 4: Check the done-when
 
-**Depends on:** Task 2 for all roles
+**Depends on:** Task 2 for all roles, and Task 3
 
-- [ ] **Step 1:** The spec's "Same files" comparison over the 26 roles, for the three canonical files and
-  `tests/requirements.txt`: one id each, apart from the allowed differences, which are listed by role.
-- [ ] **Step 2:** `ci` is green on the latest commit of `main` in all 26, and `publish` is green for each
-  tag.
-- [ ] **Step 3:** Every role's PR has its table of old and new checks, and hostname runs on Debian 13.
+- [ ] **Step 1:** The spec's "Same files" comparison over the 26 roles for the three canonical files: one id
+  each, apart from the allowed differences, which are listed by role.
+- [ ] **Step 2:** `tests/requirements.txt` on `main` of each role holds exactly the pins the mandate names:
+  `ansible-core==2.21.7`, `ansible-lint==26.11.1`, `cryptography==50.0.2`, and besides these only
+  `ansible==14.7.0`. The two actions in `ci.yml` have the mandate's commit ids.
+- [ ] **Step 3:** `ci` is green on the latest commit of `main` in all 26, `publish` is green for each tag, and
+  each `meta/main.yml` has `namespace: michaelrigart`.
+- [ ] **Step 4:** Task 2, step 3 is done for every role, and hostname runs on Debian 13.
+- [ ] **Step 5:** The commands of Task 3, steps 2 and 3, are written out in their queue notes.
 
 ## Task 5: Finish
 
