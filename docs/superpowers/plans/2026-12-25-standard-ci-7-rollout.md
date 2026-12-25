@@ -50,7 +50,8 @@ keeps the release log in the spec under `## Actions performed`.
   `namespace: michaelrigart`. Galaxy's importer 0.4.45, in scratch, accepts a clean export of the commit.
 - [ ] **Step 3:** Nothing is dropped: list every system and check of the old workflow and scripts, taken from
   the parent of the merge on `main` and not from the PR's table, and find each one in the new `ci.yml`,
-  `tests/run.sh` or `tests/cases.sh`. One that is missing parks the role.
+  `tests/run.sh` or `tests/cases.sh`. The PR has a table that names the same ones. A missing check parks
+  the role; a missing table or row goes to the role's line before the merge.
 - [ ] **Step 4:** Commit and push "started".
 - [ ] **Step 5:** Push the tag. Watch its run until it has finished.
 - [ ] **Step 6:** Record the outcome. If `publish` failed:
@@ -86,7 +87,8 @@ Each command goes into a queue note of its own when it is due, and into the fina
   `ansible==14.7.0`. The two actions in `ci.yml` have the mandate's commit ids.
 - [ ] **Step 3:** `ci` is green on the latest commit of `main` in all 26, `publish` is green for each tag, and
   each `meta/main.yml` has `namespace: michaelrigart`.
-- [ ] **Step 4:** Task 2, step 3 is done for every role, and hostname runs on Debian 13.
+- [ ] **Step 4:** Task 2, step 3 is done for every role, every role's PR has its table of old and new checks,
+  and hostname runs on Debian 13.
 - [ ] **Step 5:** The commands of Task 3, steps 2 and 3, are written out in their queue notes.
 
 ## Task 5: Finish
