@@ -48,6 +48,7 @@ keeps the release log in the spec under `## Actions performed`.
 - [ ] **Step 2:** At that commit, `ci.yml`, `tests/lint.sh`, `.ansible-lint` and `tests/requirements.txt`
   equal those of aliases, apart from the differences the mandate allows, and `meta/main.yml` has
   `namespace: michaelrigart`. Galaxy's importer 0.4.45, in scratch, accepts a clean export of the commit.
+  In the twelve roles of the spec's decision 2, `tests/run.sh` runs the old lint command.
 - [ ] **Step 3:** Nothing is dropped: list every system and check of the old workflow and scripts, taken from
   the parent of the merge on `main` and not from the PR's table, and find each one in the new `ci.yml`,
   `tests/run.sh` or `tests/cases.sh`. The PR has a table that names the same ones. A missing check parks
