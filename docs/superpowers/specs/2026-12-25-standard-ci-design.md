@@ -222,10 +222,15 @@ Each command comes ready to paste when it is due, with `roles` filled in for all
      its message, you asked for that. Under Increments, this line would open them per step.
    - *Options.* Keep the lines and hold their PRs, or drop them and open them again per step.
    - *Taken.* Keep them. Each role line writes its plan in its own repository. No role PR merges before
-     the publish job of aliases is green, so a fix to the shared files still reaches every role first.
-     Steps 2 to 6 are no longer an order: a role merges when it is ready, and your merge commands
-     come per group of ready PRs. The rollout line opens no role line. It still pushes every tag, under
-     the conditions of the mandate, which do not change.
+     the publish job of aliases is green, and then only when its shared files equal those of the aliases
+     tag that was published. A fix made in aliases after a failed publish therefore goes into every open
+     role PR first, with a new review of its head.
+     Steps 2 to 6 are no longer an order: a role merges when it is ready. In Michael's steps this
+     changes two moments. The merge commands of step 2 come per group of ready PRs. The rule of step 3
+     is due only after the PRs of all 26 roles have merged, because a repository without the new
+     workflow has no `ci` and could merge nothing.
+     The rollout line opens no role line. It still pushes every tag, under the conditions of the
+     mandate, which do not change.
    - *What it costs.* hostname no longer proves systemd in a container before ntp needs it.
    - *To reverse.* Close the role lines without an open PR and have this line open them per step.
 
@@ -235,4 +240,4 @@ The tag and its push, as the mandate words them, once per role. Times are UTC.
 
 | Role | Merge commit | Started | Outcome |
 |---|---|---|---|
-| aliases | `ae488876de477997e59debc41ff2ded285590483` | started 2026-12-25 02:20 | |
+| aliases | `ae488876de477997e59debc41ff2ded285590483` | 2026-12-25 02:20 | published 02:22, run 51708550640 |
