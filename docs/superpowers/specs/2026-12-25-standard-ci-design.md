@@ -268,3 +268,4 @@ The tag and its push, as the mandate words them, once per role. Times are UTC.
 | hostname | `5378a6581d069d8731c0eedfa178bd946867af4a` | 2026-12-25 02:30 | published 02:34, run 51709887505 |
 | redis | `87a686edb04a1ca2b08bfc0f0d610516a261e96b` | 2026-12-25 10:54 | published 10:58, run 51773698092 |
 | users | `599b3ee0316e27c4ee375e76ce1464cd5a697b51` | 2026-12-25 10:59 | published 11:02, run 51774352674 |
+| postfix | `62310f94cbd91eaeaeafe5cb42bcedc5fc4af81f` | 2026-12-25 11:02 | |
