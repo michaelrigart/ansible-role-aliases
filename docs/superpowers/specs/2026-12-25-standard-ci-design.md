@@ -228,3 +228,11 @@ Each command comes ready to paste when it is due, with `roles` filled in for all
      the conditions of the mandate, which do not change.
    - *What it costs.* hostname no longer proves systemd in a container before ntp needs it.
    - *To reverse.* Close the role lines without an open PR and have this line open them per step.
+
+## Actions performed
+
+The tag and its push, as the mandate words them, once per role. Times are UTC.
+
+| Role | Merge commit | Started | Outcome |
+|---|---|---|---|
+| aliases | `ae488876de477997e59debc41ff2ded285590483` | started 2026-12-25 02:20 | |
