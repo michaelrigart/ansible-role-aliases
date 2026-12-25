@@ -276,4 +276,4 @@ The tag and its push, as the mandate words them, once per role. Times are UTC.
 | passenger-nginx | `0ddb40842e117bdfb7cd6857b57dfeb6793e9e5a` | 2026-12-25 11:28 | published 11:31, run 51777908445 |
 | nginx | `12a4c2a8b73575747c29b1d6fba8a387784209b8` | 2026-12-25 11:31 | published 11:36, run 51778360168 |
 | irssi | `c734d56315a36a63f4078f83d052972a9199140f` | 2026-12-25 11:36 | published 11:39, run 51778980052 |
-| iptables | `2183b8e2f841cc3f1f5b624570c9b435ba12b9f2` | 2026-12-25 11:39 | |
+| iptables | `2183b8e2f841cc3f1f5b624570c9b435ba12b9f2` | 2026-12-25 11:39 | published 11:43, run 51779290612 |
