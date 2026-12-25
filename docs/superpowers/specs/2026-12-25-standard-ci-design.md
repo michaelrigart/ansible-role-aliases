@@ -279,3 +279,4 @@ The tag and its push, as the mandate words them, once per role. Times are UTC.
 | iptables | `2183b8e2f841cc3f1f5b624570c9b435ba12b9f2` | 2026-12-25 11:39 | published 11:43, run 51779290612 |
 | capistrano-setup | `8c54f3d6c5fca9b71c0e2cbf9f9868e7c329d7e3` | 2026-12-25 11:44 | published 11:47, run 51779835995 |
 | hosts | `05ce59c363854159ac9adb09c1ce376854ec5fbf` | 2026-12-25 11:47 | published 11:49, run 51780220542 |
+| erlang | `94d7d4e8396528462a0763daef976e7844ad4a0b` | 2026-12-25 11:49 | |
