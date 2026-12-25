@@ -34,7 +34,7 @@ Example Playbook
 ```yaml
 - hosts: servers
   roles:
-     - { role: MichaelRigart.aliases, become: true }
+     - { role: michaelrigart.aliases, become: true }
 ```
 
 License
