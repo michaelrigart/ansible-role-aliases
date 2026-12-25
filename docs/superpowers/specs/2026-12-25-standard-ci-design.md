@@ -246,12 +246,17 @@ Each command comes ready to paste when it is due, with `roles` filled in for all
      `--config-file /dev/null`, for at least `debian:13`. A finding there fails the job. An old
      `--strict` stays; apache, openssh and postgresql had none and do not get it here. None of the twelve
      had other lint settings. None of them gets its tag without this command.
+     In the eight whose old CI also failed on a deprecation warning in the linter's output (apache,
+     mongodb, nginx, openssh, php, postgresql, rabbitmq and users), that holds for this run too: with
+     `ANSIBLE_DEPRECATION_WARNINGS=true` and the pattern of `tests/lint.sh`, a match fails the job. The
+     exceptions postgresql and rabbitmq had stay, for this run only. `set -e` does not stop on a negated
+     `! grep`, so the script tests for a match with `if`.
    - *Why.* Giving them up breaks what you signed. The shared file is already published with aliases and
      merged in hostname, so changing it means two more pull requests and new reviews of all the others.
-   - *What is no loss.* The old scripts of some roles failed on any line with `deprecat`. The shared
-     `tests/lint.sh` fails on the deprecation warnings of Ansible and Python, which is the check the
-     Design section names. Such a role needs nothing extra.
-   - *To reverse.* Remove that one command from the twelve `tests/run.sh` files.
+   - *What is no loss.* rabbitmq's old script failed on any line with `deprecat`, whatever printed it. The
+     shared pattern matches the deprecation warnings of Ansible and Python, which is the check the Design
+     section names.
+   - *To reverse.* Remove that step from the twelve `tests/run.sh` files.
 
 ## Actions performed
 
