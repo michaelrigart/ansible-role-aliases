@@ -241,3 +241,4 @@ The tag and its push, as the mandate words them, once per role. Times are UTC.
 | Role | Merge commit | Started | Outcome |
 |---|---|---|---|
 | aliases | `ae488876de477997e59debc41ff2ded285590483` | 2026-12-25 02:20 | published 02:22, run 51708550640 |
+| hostname | `5378a6581d069d8731c0eedfa178bd946867af4a` | 2026-12-25 02:30 | |
