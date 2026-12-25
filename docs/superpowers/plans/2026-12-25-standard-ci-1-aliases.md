@@ -14,7 +14,7 @@ last job.
 
 **Spec:** `docs/superpowers/specs/2026-12-25-standard-ci-design.md`, step 1
 
-**Status:** In progress
+**Status:** Implemented by the pull request from `feat/standard-ci`; Task 5 runs on that pull request
 
 ## Global constraints
 
@@ -49,25 +49,25 @@ every YAML file directly in `tests/` is a playbook. Task files, variables and ot
 below it. aliases already follows that; apache, git, iptables, mysql, nginx and rabbitmq move eleven files
 in their own step.
 
-- [ ] **Step 1:** Show that today's script misses a case: with a second playbook `tests/broken.yml` that
+- [x] **Step 1:** Show that today's script misses a case: with a second playbook `tests/broken.yml` that
   has a `hosts:` line and an unknown play key, today's syntax check still exits 0.
-- [ ] **Step 2:** Set `.ansible-lint` to `profile: production`, `strict: true`, `offline: true`, and add
+- [x] **Step 2:** Set `.ansible-lint` to `profile: production`, `strict: true`, `offline: true`, and add
   `cryptography==50.0.2` to `tests/requirements.txt`.
-- [ ] **Step 3:** Rewrite `tests/lint.sh`:
+- [x] **Step 3:** Rewrite `tests/lint.sh`:
   - it exports `ANSIBLE_DEPRECATION_WARNINGS=true` and works from the role's root;
   - all of `tests/*.yml` and `tests/*.yaml`, with `nullglob` and without looking inside them, go in one
     `ansible-playbook -i tests/inventory --syntax-check` call, then `ansible-lint` runs without options;
   - both write to the terminal and to a temporary log that is removed on exit;
   - the log is searched with `grep -Ei 'deprecat(ion ?warning|ed\])'`; a match prints
     `FAILED: a deprecation warning` to stderr and exits 1.
-- [ ] **Step 4:** Run it unchanged: exit 0 and `Profile 'production' was required, and it passed`. With a
+- [x] **Step 4:** Run it unchanged: exit 0 and `Profile 'production' was required, and it passed`. With a
   task without a name: non-zero.
-- [ ] **Step 5:** Run it with a stand-in `ansible-lint` first on the `PATH` that exits 0, so that only the
+- [x] **Step 5:** Run it with a stand-in `ansible-lint` first on the `PATH` that exits 0, so that only the
   syntax check can fail. Without a broken playbook: exit 0. With the broken play in `tests/broken.yml`
   and in `tests/broken.yaml`, and with `host:` for `hosts:` in a second playbook beside a valid
   `tests/test.yml`: non-zero each time. With a stand-in that prints `[DEPRECATION WARNING]: x`: exit 1 with the `FAILED`
   line. Remove every change.
-- [ ] **Step 6:** Commit: `Lint every test playbook with the shared settings`
+- [x] **Step 6:** Commit: `Lint every test playbook with the shared settings`
 
 ## Task 2: One entry point for the tests
 
@@ -78,14 +78,14 @@ in their own step.
 **Interfaces:** produces `tests/run.sh <image>`, run on the host, exit 0 only when every check passes in a
 fresh container of that image. Without an image it prints `usage: tests/run.sh <image>` and fails.
 
-- [ ] **Step 1:** Rename. `cases.sh` keeps its content byte for byte.
-- [ ] **Step 2:** Write `tests/run.sh`: `docker run --rm`, the role mounted read-only at `/role`, running
+- [x] **Step 1:** Rename. `cases.sh` keeps its content byte for byte.
+- [x] **Step 2:** Write `tests/run.sh`: `docker run --rm`, the role mounted read-only at `/role`, running
   `/role/tests/cases.sh`.
-- [ ] **Step 3:** Run it for `ubuntu:24.04` and `debian:13`: both end with `PASS`, exit 0.
-- [ ] **Step 4:** In `cases.sh`, expect mode `600` instead of `644`: `run.sh` exits 1 with
+- [x] **Step 3:** Run it for `ubuntu:24.04` and `debian:13`: both end with `PASS`, exit 0.
+- [x] **Step 4:** In `cases.sh`, expect mode `600` instead of `644`: `run.sh` exits 1 with
   `FAIL: /etc/aliases has the wrong mode or owner`. Restore it. Run it without an argument: usage,
   non-zero.
-- [ ] **Step 5:** Commit: `Start the role's tests from the host`
+- [x] **Step 5:** Commit: `Start the role's tests from the host`
 
 ## Task 3: The workflow
 
@@ -96,26 +96,26 @@ fresh container of that image. Without an image it prints `usage: tests/run.sh <
 **Interfaces:** produces the check `ci`, and the file the other roles copy. They change nothing in it but
 the list under `image:`.
 
-- [ ] **Step 1:** Add the trigger `push: tags: "v[0-9]+.[0-9]+.[0-9]+"` beside `pull_request` and pushes to
+- [x] **Step 1:** Add the trigger `push: tags: "v[0-9]+.[0-9]+.[0-9]+"` beside `pull_request` and pushes to
   `main`.
-- [ ] **Step 2:** Write the four jobs of the spec's Design section. `role` gets the image through
+- [x] **Step 2:** Write the four jobs of the spec's Design section. `role` gets the image through
   `env: IMAGE` and installs the requirements like `lint`. Time limits in minutes: `lint` 15, `role` 30,
   `ci` 5, `publish` 15.
-- [ ] **Step 3:** Check the `ci` step's command with `success success` (exit 0) and with `failure`,
+- [x] **Step 3:** Check the `ci` step's command with `success success` (exit 0) and with `failure`,
   `cancelled` and `skipped` in either place (each exit 1).
-- [ ] **Step 4:** Read the finished file with a YAML parser and assert when each job runs: the triggers are
+- [x] **Step 4:** Read the finished file with a YAML parser and assert when each job runs: the triggers are
   exactly `pull_request`, `push.branches: [main]` and `push.tags: ["v[0-9]+.[0-9]+.[0-9]+"]`; `publish`
   has `if: github.ref_type == 'tag'` and `needs: ci`; `ci` has `if: always()` and needs `lint` and
   `role`. The assertions fail for a file without the tag trigger and for one whose `publish` condition is
   `github.event_name == 'push'`.
-- [ ] **Step 5:** Take the publish command and its `env` from the file itself, replace only the address and
+- [x] **Step 5:** Take the publish command and its `env` from the file itself, replace only the address and
   the key, and run it in an otherwise empty environment with `GITHUB_REF_NAME=v1.0.0`,
   `GITHUB_REPOSITORY_OWNER=michaelrigart` and `GITHUB_REPOSITORY=michaelrigart/ansible-role-aliases`,
   against the local stand-in for Galaxy. It receives `github_user=michaelrigart`,
   `github_repo=ansible-role-aliases`, `github_reference=v1.0.0` and the key; the output does not hold the
   key; a successful import exits 0 and a failed one 1.
-- [ ] **Step 6:** `tests/lint.sh` passes with the new workflow.
-- [ ] **Step 7:** Commit: `Run the standard CI and publish from a version tag`
+- [x] **Step 6:** `tests/lint.sh` passes with the new workflow.
+- [x] **Step 7:** Commit: `Run the standard CI and publish from a version tag`
 
 ## Task 4: Metadata and README
 
@@ -123,13 +123,13 @@ the list under `image:`.
 
 **Files:** modify `meta/main.yml`, `README.md`
 
-- [ ] **Step 1:** Add `namespace: michaelrigart` as the first key of `galaxy_info`, and use
+- [x] **Step 1:** Add `namespace: michaelrigart` as the first key of `galaxy_info`, and use
   `michaelrigart.aliases` in the README's example.
-- [ ] **Step 2:** Galaxy's importer 0.4.45, in scratch, loads the role: name `aliases`, namespace
+- [x] **Step 2:** Galaxy's importer 0.4.45, in scratch, loads the role: name `aliases`, namespace
   `michaelrigart`, no error. `MichaelRigart.` appears nowhere in `README.md`, `meta` or `tests`, and
   `michaelrigart.aliases` appears in the README. Each fails on the files of `origin/main`.
-- [ ] **Step 3:** `tests/lint.sh` passes.
-- [ ] **Step 4:** Commit: `Publish under the michaelrigart namespace`
+- [x] **Step 3:** `tests/lint.sh` passes.
+- [x] **Step 4:** Commit: `Publish under the michaelrigart namespace`
 
 ## Task 5: On GitHub
 
