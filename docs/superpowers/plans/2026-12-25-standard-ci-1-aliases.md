@@ -44,7 +44,10 @@ last job.
 
 **Interfaces:** produces `tests/lint.sh`, without arguments, exit 0 only when every playbook in `tests/`
 parses, `ansible-lint` passes and neither prints a deprecation warning. It needs `ansible-playbook` and
-`ansible-lint` on the `PATH` and an inventory at `tests/inventory`.
+`ansible-lint` on the `PATH` and an inventory at `tests/inventory`. It also sets a rule for all 26 roles:
+every YAML file directly in `tests/` is a playbook. Task files, variables and other YAML go in a folder
+below it. aliases already follows that; apache, git, iptables, mysql, nginx and rabbitmq move eleven files
+in their own step.
 
 - [ ] **Step 1:** Show that today's script misses a case: with a second playbook `tests/broken.yml` that
   has a `hosts:` line and an unknown play key, today's syntax check still exits 0.
@@ -52,18 +55,17 @@ parses, `ansible-lint` passes and neither prints a deprecation warning. It needs
   `cryptography==50.0.2` to `tests/requirements.txt`.
 - [ ] **Step 3:** Rewrite `tests/lint.sh`:
   - it exports `ANSIBLE_DEPRECATION_WARNINGS=true` and works from the role's root;
-  - playbooks are the files in `tests/*.yml` and `tests/*.yaml` with a line that matches
-    `^(- |  )(hosts|(ansible\.builtin\.)?import_playbook):`, all in one
-    `ansible-playbook -i tests/inventory --syntax-check` call, then `ansible-lint` without options;
+  - all of `tests/*.yml` and `tests/*.yaml`, with `nullglob` and without looking inside them, go in one
+    `ansible-playbook -i tests/inventory --syntax-check` call, then `ansible-lint` runs without options;
   - both write to the terminal and to a temporary log that is removed on exit;
   - the log is searched with `grep -Ei 'deprecat(ion ?warning|ed\])'`; a match prints
     `FAILED: a deprecation warning` to stderr and exits 1.
 - [ ] **Step 4:** Run it unchanged: exit 0 and `Profile 'production' was required, and it passed`. With a
   task without a name: non-zero.
 - [ ] **Step 5:** Run it with a stand-in `ansible-lint` first on the `PATH` that exits 0, so that only the
-  syntax check can fail. Without a broken playbook: exit 0. With the broken play in `tests/broken.yml`,
-  in `tests/broken.yaml`, and reached only through `import_playbook` from a file outside `tests/`:
-  non-zero each time. With a stand-in that prints `[DEPRECATION WARNING]: x`: exit 1 with the `FAILED`
+  syntax check can fail. Without a broken playbook: exit 0. With the broken play in `tests/broken.yml`
+  and in `tests/broken.yaml`, and with `host:` for `hosts:` in a second playbook beside a valid
+  `tests/test.yml`: non-zero each time. With a stand-in that prints `[DEPRECATION WARNING]: x`: exit 1 with the `FAILED`
   line. Remove every change.
 - [ ] **Step 6:** Commit: `Lint every test playbook with the shared settings`
 
