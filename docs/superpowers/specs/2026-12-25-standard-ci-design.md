@@ -275,3 +275,4 @@ The tag and its push, as the mandate words them, once per role. Times are UTC.
 | ntp | `ec2ebcef1b2bbbc03027cbeea86b3f37af190773` | 2026-12-25 11:25 | published 11:27, run 51777601899 |
 | passenger-nginx | `0ddb40842e117bdfb7cd6857b57dfeb6793e9e5a` | 2026-12-25 11:28 | published 11:31, run 51777908445 |
 | nginx | `12a4c2a8b73575747c29b1d6fba8a387784209b8` | 2026-12-25 11:31 | published 11:36, run 51778360168 |
+| irssi | `c734d56315a36a63f4078f83d052972a9199140f` | 2026-12-25 11:36 | |
