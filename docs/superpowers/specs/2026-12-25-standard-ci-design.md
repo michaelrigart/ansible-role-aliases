@@ -289,3 +289,4 @@ The tag and its push, as the mandate words them, once per role. Times are UTC.
 | mongodb | `90e71045293174e7f4ff3fad106d2c4840c9d47d` | 2026-12-25 12:28 | published 12:40, run 51785207077 |
 | openssh | `f2cadff06e84d5112d2b0cf7d56c27be99639fc4` | 2026-12-25 12:41 | published 12:46, run 51786708504 |
 | mariadb | `cbfd85c6047e4a4207e13c51f481240e928124e5` | 2026-12-25 12:46 | published 12:50, run 51787358551 |
+| odoo | `f7b7fd8a147fcdf7b1f255c3091eb14eccba5bcb` | 2026-12-25 12:51 | |
