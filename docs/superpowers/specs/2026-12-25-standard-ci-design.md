@@ -281,3 +281,4 @@ The tag and its push, as the mandate words them, once per role. Times are UTC.
 | hosts | `05ce59c363854159ac9adb09c1ce376854ec5fbf` | 2026-12-25 11:47 | published 11:49, run 51780220542 |
 | erlang | `94d7d4e8396528462a0763daef976e7844ad4a0b` | 2026-12-25 11:49 | published 11:54, run 51780488126 |
 | fail2ban | `7d053b0e428400fa275b9a8c469a68cb4979d3aa` | 2026-12-25 11:54 | published 11:58, run 51781055150 |
+| motd | `a153a7aad99c6b3620678dd06de64173a432ac8d` | 2026-12-25 11:58 | |
