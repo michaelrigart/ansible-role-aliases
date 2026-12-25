@@ -214,3 +214,17 @@ Each command comes ready to paste when it is due, with `roles` filled in for all
   rule. The images follow their tags, so a new one can break a role on its own.
 - **The agents cannot open Galaxy.** The evidence for a release is its green publish job, and Michael's
   look at the pages before he deletes the old ones.
+
+## Decisions made without you
+
+1. **The role lines run in parallel, not step by step.**
+   - *What came up.* On 2026-12-25 the driver session opened the lines of the other 25 roles at once. By
+     its message, you asked for that. Under Increments, this line would open them per step.
+   - *Options.* Keep the lines and hold their PRs, or drop them and open them again per step.
+   - *Taken.* Keep them. Each role line writes its plan in its own repository. No role PR merges before
+     the publish job of aliases is green, so a fix to the shared files still reaches every role first.
+     Steps 2 to 6 are no longer an order: a role merges when it is ready, and your merge commands
+     come per group of ready PRs. The rollout line opens no role line. It still pushes every tag, under
+     the conditions of the mandate, which do not change.
+   - *What it costs.* hostname no longer proves systemd in a container before ntp needs it.
+   - *To reverse.* Close the role lines without an open PR and have this line open them per step.
