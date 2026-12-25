@@ -63,8 +63,7 @@ keeps the release log in the spec under `## Actions performed`.
 step 3
 
 - [ ] **Step 1:** Merges, per group of ready PRs: a PR is in the command only when, at its head, `ci` is
-  green, the shared files pass the comparison of Task 2, step 2, and its own line has an approved
-  pre-merge review. Each merge is pinned to that 40-character head, and the loop stops at the first
+  green, Task 2's steps 2 and 3 pass, and its own line has an approved pre-merge review. Each merge is pinned to that 40-character head, and the loop stops at the first
   failure.
 - [ ] **Step 2:** The ruleset `require-ci`: a loop over 26 repositories that skips one that already has it.
   Afterwards, read the rulesets back: 26 active, on the default branch, check `ci` from app 15368, no
