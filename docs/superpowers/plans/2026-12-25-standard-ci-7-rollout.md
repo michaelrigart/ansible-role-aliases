@@ -10,7 +10,8 @@ keeps the release log in the spec under `## Actions performed`.
 
 **Spec:** `docs/superpowers/specs/2026-12-25-standard-ci-design.md`, step 7 and decision 1
 
-**Status:** In progress
+**Status:** Implemented by the pull request from `feat/standard-ci-2`; the open steps of Tasks 3 and 5
+run on or after that pull request
 
 ## Global constraints
 
@@ -43,19 +44,19 @@ keeps the release log in the spec under `## Actions performed`.
 
 **Depends on:** Task 1, and the merge of that role's PR
 
-- [ ] **Step 1:** Fetch in the role's main checkout. The merge commit of its PR is on `origin/main`, the run
+- [x] **Step 1:** Fetch in the role's main checkout. The merge commit of its PR is on `origin/main`, the run
   for a push to `main` on exactly that commit has a green `ci`, and origin has no tag `v1.0.0`.
-- [ ] **Step 2:** At that commit, `ci.yml`, `tests/lint.sh`, `.ansible-lint` and `tests/requirements.txt`
+- [x] **Step 2:** At that commit, `ci.yml`, `tests/lint.sh`, `.ansible-lint` and `tests/requirements.txt`
   equal those of aliases, apart from the differences the mandate allows, and `meta/main.yml` has
   `namespace: michaelrigart`. Galaxy's importer 0.4.45, in scratch, accepts a clean export of the commit.
   In the twelve roles of the spec's decision 2, `tests/run.sh` runs the old lint command.
-- [ ] **Step 3:** Nothing is dropped: list every system and check of the old workflow and scripts, taken from
+- [x] **Step 3:** Nothing is dropped: list every system and check of the old workflow and scripts, taken from
   the parent of the merge on `main` and not from the PR's table, and find each one in the new `ci.yml`,
   `tests/run.sh` or `tests/cases.sh`. The PR has a table that names the same ones. A missing check parks
   the role; a missing table or row goes to the role's line before the merge.
-- [ ] **Step 4:** Commit and push "started".
-- [ ] **Step 5:** Push the tag. Watch its run until it has finished.
-- [ ] **Step 6:** Record the outcome. If `publish` failed:
+- [x] **Step 4:** Commit and push "started".
+- [x] **Step 5:** Push the tag. Watch its run until it has finished.
+- [x] **Step 6:** Record the outcome. If `publish` failed:
   - Galaxy or the network: run the failed job again, at most three times over an hour, then park it;
   - the role's metadata or workflow: park the role with the cause and go on with the others.
 
@@ -64,7 +65,7 @@ keeps the release log in the spec under `## Actions performed`.
 **Depends on:** Task 1 for step 1, the merges of all 26 roles for step 2, a green `publish` for all 26 tags for
 step 3
 
-- [ ] **Step 1:** Merges, per group of ready PRs: a PR is in the command only when, at its head, `ci` is
+- [x] **Step 1:** Merges, per group of ready PRs: a PR is in the command only when, at its head, `ci` is
   green, Task 2's steps 2 and 3 pass, and its own line has an approved pre-merge review. Each merge is pinned to that 40-character head, and the loop stops at the first
   failure.
 - [ ] **Step 2:** The ruleset `require-ci`: a loop over 26 repositories that skips one that already has it.
@@ -77,27 +78,38 @@ step 3
 
 Each command goes into a queue note of its own when it is due, and into the final report.
 
+On 2026-12-25 all 26 pull requests were merged, and the commands of steps 2 and 3 went to Michael. Both steps
+stay open until he has run them; this line then reads the rulesets back.
+
 ## Task 4: Check the done-when
 
 **Depends on:** Task 2 for all roles, and Task 3
 
-- [ ] **Step 1:** The spec's "Same files" comparison over the 26 roles for the three canonical files: one id
+- [x] **Step 1:** The spec's "Same files" comparison over the 26 roles for the three canonical files: one id
   each, apart from the allowed differences, which are listed by role.
-- [ ] **Step 2:** `tests/requirements.txt` on `main` of each role holds exactly the pins the mandate names:
+- [x] **Step 2:** `tests/requirements.txt` on `main` of each role holds exactly the pins the mandate names:
   `ansible-core==2.21.7`, `ansible-lint==26.11.1`, `cryptography==50.0.2`, and besides these only
   `ansible==14.7.0`. The two actions in `ci.yml` have the mandate's commit ids.
-- [ ] **Step 3:** `ci` is green on the latest commit of `main` in all 26, `publish` is green for each tag, and
+- [x] **Step 3:** `ci` is green on the latest commit of `main` in all 26, `publish` is green for each tag, and
   each `meta/main.yml` has `namespace: michaelrigart`.
-- [ ] **Step 4:** Task 2, step 3 is done for every role, every role's PR has its table of old and new checks,
+- [x] **Step 4:** Task 2, step 3 is done for every role, every role's PR has its table of old and new checks,
   and hostname runs on Debian 13.
-- [ ] **Step 5:** The commands of Task 3, steps 2 and 3, are written out in their queue notes.
+- [x] **Step 5:** The commands of Task 3, steps 2 and 3, are written out in their queue notes.
+
+Result on 2026-12-25, over the latest commit of `main` in all 26, which is the tagged commit everywhere:
+
+- `ci.yml` is one file apart from the image lists of erlang and git, `.ansible-lint` one apart from
+  passenger-nginx, and `tests/lint.sh` one in all 26.
+- The pins and the two actions are those of the mandate; 13 roles also have `ansible==14.7.0`.
+- `ci` is green on `main`, `publish` is green for `v1.0.0`, and the namespace is `michaelrigart`, in all 26.
+- Every pull request has its table, and hostname runs on Debian 13.
 
 ## Task 5: Finish
 
 **Depends on:** Task 4
 
-- [ ] **Step 1:** Close the queue items the releases settle: the imports of hosts, apache and mongodb, and
+- [x] **Step 1:** Close the queue items the releases settle: the imports of hosts, apache and mongodb, and
   Debian 13 for hostname.
-- [ ] **Step 2:** Set the spec and this plan to `Implemented`, with the PR.
+- [x] **Step 2:** Set the spec and this plan to `Implemented`, with the PR.
 - [ ] **Step 3:** `tests/lint.sh` passes, then the final review and Codex's pre-merge review.
 - [ ] **Step 4:** Open the PR and follow its CI until it is green.

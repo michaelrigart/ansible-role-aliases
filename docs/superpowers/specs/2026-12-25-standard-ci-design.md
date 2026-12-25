@@ -1,6 +1,6 @@
 # One standard CI and Galaxy release for the 26 roles
 
-**Status:** In progress
+**Status:** Implemented by the pull request from `feat/standard-ci-2`
 **Sign-off:** Michael, 2026-12-25: "I follow your recommendation", asked to sign this spec including the
 push of the public `v1.0.0` tag once in each of the 26 repositories
 **Size:** about 3,800 lines of non-test code (added plus deleted) over 26 pull requests, about 150 per
