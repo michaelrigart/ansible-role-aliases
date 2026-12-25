@@ -1,6 +1,6 @@
 # One standard CI and Galaxy release for the 26 roles
 
-**Status:** In progress
+**Status:** Implemented by the pull request from `feat/standard-ci-2`
 **Sign-off:** Michael, 2026-12-25: "I follow your recommendation", asked to sign this spec including the
 push of the public `v1.0.0` tag once in each of the 26 repositories
 **Size:** about 3,800 lines of non-test code (added plus deleted) over 26 pull requests, about 150 per
@@ -214,3 +214,79 @@ Each command comes ready to paste when it is due, with `roles` filled in for all
   rule. The images follow their tags, so a new one can break a role on its own.
 - **The agents cannot open Galaxy.** The evidence for a release is its green publish job, and Michael's
   look at the pages before he deletes the old ones.
+
+## Decisions made without you
+
+1. **The role lines run in parallel, not step by step.**
+   - *What came up.* On 2026-12-25 the driver session opened the lines of the other 25 roles at once. By
+     its message, you asked for that. Under Increments, this line would open them per step.
+   - *Options.* Keep the lines and hold their PRs, or drop them and open them again per step.
+   - *Taken.* Keep them. Each role line writes its plan in its own repository. No role PR merges before
+     the publish job of aliases is green, and then only when its shared files equal those of the aliases
+     tag that was published. A fix made in aliases after a failed publish therefore goes into every open
+     role PR first, with a new review of its head.
+     Steps 2 to 6 are no longer an order: a role merges when it is ready. In Michael's steps this
+     changes two moments. The merge commands of step 2 come per group of ready PRs. The rule of step 3
+     is due only after the PRs of all 26 roles have merged, because a repository without the new
+     workflow has no `ci` and could merge nothing.
+     The rollout line opens no role line. It still pushes every tag, under the conditions of the
+     mandate, which do not change.
+   - *What it costs.* hostname no longer proves systemd in a container before ntp needs it.
+   - *To reverse.* Close the role lines without an open PR and have this line open them per step.
+2. **Roles that were linted without a profile keep the rules that `production` leaves out.**
+   - *What came up.* The profile in the shared `.ansible-lint` switches off five default rules: `args`,
+     `complexity`, `event-query`, `loop-var-prefix` and `run-once`. Twelve roles ran them until now:
+     apache, fail2ban, git, iptables, mariadb, mongodb, nginx, openssh, php, postgresql, rabbitmq and
+     users. The same file everywhere and "no check is dropped" cannot both hold there. git and iptables
+     already kept the rules in `tests/run.sh`; rabbitmq gave them up.
+   - *Options.* Give the rules up; add them to the shared `.ansible-lint`; or run them from those roles'
+     own `tests/run.sh`.
+   - *Taken.* The third, as decision 4 of the mandate words it for a role's difference. In these twelve,
+     `tests/run.sh` runs the role's old `ansible-lint` command, offline and with
+     `--config-file /dev/null`, for at least `debian:13`. A finding there fails the job. An old
+     `--strict` stays; apache, openssh and postgresql had none and do not get it here. None of the twelve
+     had other lint settings. None of them gets its tag without this command.
+     In the eight whose old CI also failed on a deprecation warning in the linter's output (apache,
+     mongodb, nginx, openssh, php, postgresql, rabbitmq and users), that holds for this run too: with
+     `ANSIBLE_DEPRECATION_WARNINGS=true` and the pattern of `tests/lint.sh`, a match fails the job. The
+     exceptions postgresql and rabbitmq had stay, for this run only. `set -e` does not stop on a negated
+     `! grep`, so the script tests for a match with `if`.
+   - *Why.* Giving them up breaks what you signed. The shared file is already published with aliases and
+     merged in hostname, so changing it means two more pull requests and new reviews of all the others.
+   - *What is no loss.* rabbitmq's old script failed on any line with `deprecat`, whatever printed it. The
+     shared pattern matches the deprecation warnings of Ansible and Python, which is the check the Design
+     section names.
+   - *To reverse.* Remove that step from the twelve `tests/run.sh` files.
+
+## Actions performed
+
+The tag and its push, as the mandate words them, once per role. Times are UTC.
+
+| Role | Merge commit | Started | Outcome |
+|---|---|---|---|
+| aliases | `ae488876de477997e59debc41ff2ded285590483` | 2026-12-25 02:20 | published 02:22, run 51708550640 |
+| hostname | `5378a6581d069d8731c0eedfa178bd946867af4a` | 2026-12-25 02:30 | published 02:34, run 51709887505 |
+| redis | `87a686edb04a1ca2b08bfc0f0d610516a261e96b` | 2026-12-25 10:54 | published 10:58, run 51773698092 |
+| users | `599b3ee0316e27c4ee375e76ce1464cd5a697b51` | 2026-12-25 10:59 | published 11:02, run 51774352674 |
+| postfix | `62310f94cbd91eaeaeafe5cb42bcedc5fc4af81f` | 2026-12-25 11:02 | published 11:06, run 51774772967 |
+| postgresql | `5779224f8dd80d60a861cc3ff2dc977e03e8f82b` | 2026-12-25 11:06 | published 11:11, run 51775303456 |
+| rabbitmq | `22b087a76f64bfe54a355a3ea34318b88fc909a6` | 2026-12-25 11:12 | published 11:19, run 51775956525 |
+| php | `2e19502051d4f7f1f8baae26687d990179208ed4` | 2026-12-25 11:19 | published 11:25, run 51776867223 |
+| ntp | `ec2ebcef1b2bbbc03027cbeea86b3f37af190773` | 2026-12-25 11:25 | published 11:27, run 51777601899 |
+| passenger-nginx | `0ddb40842e117bdfb7cd6857b57dfeb6793e9e5a` | 2026-12-25 11:28 | published 11:31, run 51777908445 |
+| nginx | `12a4c2a8b73575747c29b1d6fba8a387784209b8` | 2026-12-25 11:31 | published 11:36, run 51778360168 |
+| irssi | `c734d56315a36a63f4078f83d052972a9199140f` | 2026-12-25 11:36 | published 11:39, run 51778980052 |
+| iptables | `2183b8e2f841cc3f1f5b624570c9b435ba12b9f2` | 2026-12-25 11:39 | published 11:43, run 51779290612 |
+| capistrano-setup | `8c54f3d6c5fca9b71c0e2cbf9f9868e7c329d7e3` | 2026-12-25 11:44 | published 11:47, run 51779835995 |
+| hosts | `05ce59c363854159ac9adb09c1ce376854ec5fbf` | 2026-12-25 11:47 | published 11:49, run 51780220542 |
+| erlang | `94d7d4e8396528462a0763daef976e7844ad4a0b` | 2026-12-25 11:49 | published 11:54, run 51780488126 |
+| fail2ban | `7d053b0e428400fa275b9a8c469a68cb4979d3aa` | 2026-12-25 11:54 | published 11:58, run 51781055150 |
+| motd | `a153a7aad99c6b3620678dd06de64173a432ac8d` | 2026-12-25 11:58 | published 12:00, run 51781505938 |
+| mount | `c15cd8284bd47ed606740ce78ba93e306f739b73` | 2026-12-25 12:01 | published 12:04, run 51781805819 |
+| mysql | `aaf0c2f93f489b45a0057e99b2e213e51835ae8a` | 2026-12-25 12:05 | published 12:12, run 51782302136 |
+| apache | `83a001c64697681422f08bebfb8f38a5a9dc8a5b` | 2026-12-25 12:13 | published 12:24, run 51783318700 |
+| git | `4e4c4eb02518002a5311428834bb6e4dce5feefe` | 2026-12-25 12:25 | published 12:28, run 51784781953 |
+| mongodb | `90e71045293174e7f4ff3fad106d2c4840c9d47d` | 2026-12-25 12:28 | published 12:40, run 51785207077 |
+| openssh | `f2cadff06e84d5112d2b0cf7d56c27be99639fc4` | 2026-12-25 12:41 | published 12:46, run 51786708504 |
+| mariadb | `cbfd85c6047e4a4207e13c51f481240e928124e5` | 2026-12-25 12:46 | published 12:50, run 51787358551 |
+| odoo | `f7b7fd8a147fcdf7b1f255c3091eb14eccba5bcb` | 2026-12-25 12:51 | published 12:57, run 51787924329 |
