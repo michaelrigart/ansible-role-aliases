@@ -111,5 +111,5 @@ Result on 2026-12-25, over the latest commit of `main` in all 26, which is the t
 - [x] **Step 1:** Close the queue items the releases settle: the imports of hosts, apache and mongodb, and
   Debian 13 for hostname.
 - [x] **Step 2:** Set the spec and this plan to `Implemented`, with the PR.
-- [ ] **Step 3:** `tests/lint.sh` passes, then the final review and Codex's pre-merge review.
+- [ ] **Step 3:** `tests/lint.sh` passes, then the final review and the independent pre-merge review.
 - [ ] **Step 4:** Open the PR and follow its CI until it is green.
