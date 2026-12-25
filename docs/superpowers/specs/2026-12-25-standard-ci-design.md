@@ -285,3 +285,4 @@ The tag and its push, as the mandate words them, once per role. Times are UTC.
 | mount | `c15cd8284bd47ed606740ce78ba93e306f739b73` | 2026-12-25 12:01 | published 12:04, run 51781805819 |
 | mysql | `aaf0c2f93f489b45a0057e99b2e213e51835ae8a` | 2026-12-25 12:05 | published 12:12, run 51782302136 |
 | apache | `83a001c64697681422f08bebfb8f38a5a9dc8a5b` | 2026-12-25 12:13 | published 12:24, run 51783318700 |
+| git | `4e4c4eb02518002a5311428834bb6e4dce5feefe` | 2026-12-25 12:25 | |
